@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.student.mapper.StudentMapper">
+
+    <resultMap id="studentMap" type="Student">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="age" property="age"/>
+        <result column="major" property="major"/>
+        <result column="phone" property="phone"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="studentMap">
+        SELECT * FROM student ORDER BY id DESC
+    </select>
+
+    <select id="selectByKeyword" resultMap="studentMap">
+        SELECT * FROM student
+        WHERE name LIKE CONCAT('%', #{keyword}, '%')
+           OR major LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultMap="studentMap">
+        SELECT * FROM student WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="Student">
+        INSERT INTO student(name, gender, age, major, phone)
+        VALUES(#{name}, #{gender}, #{age}, #{major}, #{phone})
+    </insert>
+
+    <update id="update" parameterType="Student">
+        UPDATE student SET
+            name = #{name},
+            gender = #{gender},
+            age = #{age},
+            major = #{major},
+            phone = #{phone}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+</mapper>
